@@ -46,9 +46,14 @@
 
   <div class="duo">
     <figure class="photo" id="photoWrap">
-      <!-- Photo affichée depuis le site Decathlon (pas recopiée dans ce dépôt public) -->
-      <img src="https://contents.mediadecathlon.com/p3263462/k$6f3bf209790845e8bc8e073a4fb379c6/picture.jpg?format=auto&amp;f=1200x0" alt="Le tapis de course Domyos T900D" id="photo">
-      <figcaption>Le vrai, qui t'attend à la maison</figcaption>
+      <!-- Photos affichées depuis le site Decathlon (pas recopiées dans ce dépôt public), liste dans app.js -->
+      <div class="carousel">
+        <div class="track" id="track" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos du tapis de course"></div>
+        <button class="nav prev" id="prev" type="button" aria-label="Photo précédente">‹</button>
+        <button class="nav next" id="next" type="button" aria-label="Photo suivante">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <figcaption>Le vrai, qui t'attend à la maison : fais glisser pour voir les photos</figcaption>
     </figure>
     <figure class="viewer">
       <div id="three" class="three"><p class="loading" id="loading">Chargement de la maquette…</p></div>

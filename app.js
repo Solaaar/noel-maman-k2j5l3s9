@@ -34,14 +34,65 @@ document.getElementById('again').addEventListener('click', () => {
 
 if (location.hash === '#ouvert') { gift.hidden = true; reveal.hidden = false; startViewer(); }
 
-// Photo absente → on cache le cadre et la maquette prend toute la largeur
-const photo = document.getElementById('photo');
+// ---------- Carrousel de photos (servies par Decathlon) ----------
+const PHOTOS = [
+  'p3263462/k$6f3bf209790845e8bc8e073a4fb379c6', 'p3262371/k$e470c57a843d62aae947d65b88f152e5',
+  'p2409364/k$e369d1532507c173abf831b0f310d1c9', 'p3262372/k$e2a60ce6cd4bc592667faea44b2fb31f',
+  'p3262381/k$e248945c27c53321b02fbcedc0ccc7ad', 'p3263469/k$84f22cad9c6f9ff8b57be0e75def7034',
+  'p3263461/k$42b20a36e127deed13748b09b464b2e9', 'p3263470/k$558942451e9d00e4d502753397c15d1c',
+  'p3263459/k$b74a6e516bae1ff1073177f43e96ac69', 'p3263468/k$15292680a61fbce3bc7f6e895d6537f0',
+  'p3099884/k$71b7164cb5fcba96415381deb720f417', 'p3263463/k$a48578fa1c7e76646b3a0ee7e7135785',
+];
+const track = document.getElementById('track');
+const dotsBox = document.getElementById('dots');
+let failed = 0;
+const slides = PHOTOS.map((id, i) => {
+  const img = new Image();
+  img.src = `https://contents.mediadecathlon.com/${id}/picture.jpg?format=auto&f=1200x0`;
+  img.alt = `Le tapis de course Domyos T900D, photo ${i + 1} sur ${PHOTOS.length}`;
+  img.loading = i ? 'lazy' : 'eager';
+  img.decoding = 'async';
+  img.draggable = false;
+  img.addEventListener('error', () => {
+    img.remove(); dots[i].remove();
+    if (++failed === PHOTOS.length) noPhoto();
+  });
+  track.appendChild(img);
+  return img;
+});
+const dots = PHOTOS.map((_, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', `Photo ${i + 1}`);
+  b.addEventListener('click', () => goTo(slides[i]));
+  dotsBox.appendChild(b);
+  return b;
+});
+function live() { return slides.filter(s => s.isConnected); }
+function current() {
+  const l = live();
+  return Math.max(0, Math.min(l.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+}
+function goTo(img) { if (img) track.scrollTo({ left: img.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); }
+function step(n) { const l = live(), i = current(); goTo(l[(i + n + l.length) % l.length]); }
+function sync() {
+  const cur = live()[current()];
+  dots.forEach((d, i) => d.setAttribute('aria-current', slides[i] === cur ? 'true' : 'false'));
+}
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+track.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+});
+track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+sync();
+
+// Aucune photo ne charge → on cache le cadre et la maquette prend toute la largeur
 function noPhoto() {
   document.getElementById('photoWrap').hidden = true;
   document.querySelector('.duo').classList.add('single');
 }
-photo.addEventListener('error', noPhoto);
-if (photo.complete && photo.naturalWidth === 0) noPhoto();
 
 // ---------- Confettis ----------
 const cv = document.getElementById('confetti');
