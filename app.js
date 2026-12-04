@@ -69,11 +69,18 @@ const dots = PHOTOS.map((_, i) => {
   return b;
 });
 function live() { return slides.filter(s => s.isConnected); }
+let target = null; // photo visée pendant un défilement animé (deux clics rapides = deux photos)
 function current() {
   const l = live();
+  if (target && target.isConnected) return l.indexOf(target);
   return Math.max(0, Math.min(l.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
 }
-function goTo(img) { if (img) track.scrollTo({ left: img.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); }
+function goTo(img) {
+  if (!img) return;
+  target = img;
+  track.scrollTo({ left: img.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  sync();
+}
 function step(n) { const l = live(), i = current(); goTo(l[(i + n + l.length) % l.length]); }
 function sync() {
   const cur = live()[current()];
@@ -85,7 +92,13 @@ track.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
 });
-track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+track.addEventListener('scroll', () => requestAnimationFrame(() => {
+  if (target && Math.abs(track.scrollLeft - target.offsetLeft) < 2) target = null;
+  sync();
+}), { passive: true });
+// Glissé au doigt : on oublie la photo visée par les flèches
+track.addEventListener('pointerdown', () => { target = null; });
+track.addEventListener('touchstart', () => { target = null; }, { passive: true });
 sync();
 
 // Aucune photo ne charge → on cache le cadre et la maquette prend toute la largeur
