@@ -9,12 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">
-{ "imports": {
-  "three": "./vendor/three.module.js",
-  "three/addons/": "./vendor/addons/"
-} }
-</script>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -44,7 +38,7 @@
     <p class="lead">Pour marcher au chaud, à ton rythme, qu'il pleuve ou qu'il vente : un Domyos T900D.</p>
   </header>
 
-  <div class="duo">
+  <div class="duo single">
     <figure class="photo" id="photoWrap">
       <!-- Photos affichées depuis le site Decathlon (pas recopiées dans ce dépôt public), liste dans app.js -->
       <div class="carousel">
@@ -54,10 +48,6 @@
       </div>
       <div class="dots" id="dots"></div>
       <figcaption>Le vrai, qui t'attend à la maison : fais glisser pour voir les photos</figcaption>
-    </figure>
-    <figure class="viewer">
-      <div id="three" class="three"><p class="loading" id="loading">Chargement de la maquette…</p></div>
-      <figcaption>Ta maquette en 3D : fais-la tourner avec le doigt</figcaption>
     </figure>
   </div>
 

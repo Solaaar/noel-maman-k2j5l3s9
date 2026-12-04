@@ -3,8 +3,8 @@ PAGE CADEAU DE NOËL - mode d'emploi
 
 Contenu du dossier
   index.html, style.css, app.js, snow.js   la page (déballage animé, confettis, neige)
-  tapis.stl                                la maquette 3D affichée dans la page
-  vendor/                                  three.js en local (aucune dépendance externe sauf la police Google)
+
+
   make_qr.py                               génère le QR code une fois l'adresse connue
 
 1) Ajouter la vraie photo

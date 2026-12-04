@@ -1,12 +1,7 @@
-import * as THREE from 'three';
-import { STLLoader } from 'three/addons/loaders/STLLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
 const gift = document.getElementById('gift');
 const reveal = document.getElementById('reveal');
 const box = document.getElementById('box');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let viewerStarted = false;
 
 // ---------- Ouverture du paquet ----------
 function openGift() {
@@ -20,7 +15,6 @@ function openGift() {
     gift.hidden = true;
     reveal.hidden = false;
     window.scrollTo(0, 0);
-    startViewer();
   }, reduce ? 0 : 1700);
 }
 box.addEventListener('click', openGift);
@@ -32,7 +26,7 @@ document.getElementById('again').addEventListener('click', () => {
   window.scrollTo(0, 0);
 });
 
-if (location.hash === '#ouvert') { gift.hidden = true; reveal.hidden = false; startViewer(); }
+if (location.hash === '#ouvert') { gift.hidden = true; reveal.hidden = false; }
 
 // ---------- Carrousel de photos (servies par Decathlon) ----------
 const PHOTOS = [
@@ -101,10 +95,9 @@ track.addEventListener('pointerdown', () => { target = null; });
 track.addEventListener('touchstart', () => { target = null; }, { passive: true });
 sync();
 
-// Aucune photo ne charge → on cache le cadre et la maquette prend toute la largeur
+// Aucune photo ne charge → on cache le cadre
 function noPhoto() {
-  document.getElementById('photoWrap').hidden = true;
-  document.querySelector('.duo').classList.add('single');
+  document.querySelector('.duo').hidden = true;
 }
 
 // ---------- Confettis ----------
