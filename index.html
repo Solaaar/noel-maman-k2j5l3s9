@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a0f16">
+<meta name="robots" content="noindex, nofollow">
+<title>Joyeux Noël Maman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Écran 1 : le paquet -->
+<section class="gift" id="gift">
+  <h1>Joyeux Noël Maman</h1>
+  <p class="sub">Un cadeau t'attend. Il était un peu trop gros pour le coffre…</p>
+
+  <button class="box" id="box" type="button" aria-label="Ouvrir le cadeau">
+    <span class="lid">
+      <span class="bow"><i class="l"></i><i class="r"></i><b></b></span>
+    </span>
+    <span class="body"></span>
+    <span class="paper-l"></span>
+    <span class="paper-r"></span>
+  </button>
+  <p class="hint" id="hint">Touche le paquet pour l'ouvrir</p>
+</section>
+
+<!-- Écran 2 : la révélation -->
+<main class="reveal" id="reveal" hidden>
+  <header class="head">
+    <span class="tag">Ton cadeau</span>
+    <h2>Un tapis de course, rien que pour toi</h2>
+    <p class="lead">Pour marcher au chaud, à ton rythme, qu'il pleuve ou qu'il vente : un Domyos T900D.</p>
+  </header>
+
+  <div class="duo">
+    <figure class="photo" id="photoWrap">
+      <img src="photo.jpg" alt="Le tapis de course Domyos T900D" id="photo">
+      <figcaption>Le vrai, qui t'attend à la maison</figcaption>
+    </figure>
+    <figure class="viewer">
+      <div id="three" class="three"><p class="loading" id="loading">Chargement de la maquette…</p></div>
+      <figcaption>Ta maquette en 3D : fais-la tourner avec le doigt</figcaption>
+    </figure>
+  </div>
+
+  <ul class="feats">
+    <li><span class="ic">🚶</span><div><b>Marche ou marche rapide</b><span>de 1 à 18 km/h, réglable au dixième</span></div></li>
+    <li><span class="ic">⛰️</span><div><b>Inclinaison jusqu'à 10 %</b><span>pour monter en douceur sans aller plus vite</span></div></li>
+    <li><span class="ic">▶️</span><div><b>32 programmes prêts</b><span>un bouton suffit, sans abonnement</span></div></li>
+    <li><span class="ic">📺</span><div><b>Support tablette et port USB</b><span>pour regarder tes séries en marchant</span></div></li>
+  </ul>
+
+  <p class="home"><b>Il t'attend à la maison.</b> On l'installe ensemble au retour, et tu pourras faire ta première séance tout de suite.</p>
+  <p class="sign">Avec tout notre amour, Nolan</p>
+  <button class="again" id="again" type="button">Rejouer l'ouverture</button>
+</main>
+
+<script src="snow.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

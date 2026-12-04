@@ -1,0 +1,31 @@
+PAGE CADEAU DE NOËL - mode d'emploi
+=====================================
+
+Contenu du dossier
+  index.html, style.css, app.js, snow.js   la page (déballage animé, confettis, neige)
+  tapis.stl                                la maquette 3D affichée dans la page
+  vendor/                                  three.js en local (aucune dépendance externe sauf la police Google)
+  make_qr.py                               génère le QR code une fois l'adresse connue
+
+1) Ajouter la vraie photo
+   Enregistre la photo du tapis sous le nom  photo.jpg  dans ce dossier, à côté d'index.html.
+   Sans photo.jpg, la page s'affiche quand même : la maquette 3D prend toute la largeur.
+   La photo du site Decathlon leur appartient : garde la page privée, pour ta mère uniquement.
+
+2) Servir le dossier
+   C'est un site statique : n'importe quel serveur web fait l'affaire.
+   - Test rapide :  python -m http.server 8080   (dans ce dossier) puis http://localhost:8080
+   - Pour de bon : un bloc dans ton reverse proxy existant (Caddy, Nginx, IIS…) qui pointe vers ce dossier.
+   Attention : il faut passer par un serveur. Ouvrir index.html en double-clic ne charge pas la 3D.
+
+3) Le rendre accessible depuis l'extérieur
+   Le plus simple et le plus sûr : un tunnel Cloudflare nommé (cloudflared) avec ton propre domaine,
+   aucun port à ouvrir sur ta box. Évite le "quick tunnel" (trycloudflare.com) : son adresse change
+   à chaque redémarrage et le QR code imprimé ne marcherait plus.
+   Sinon : redirection de port + nom de domaine (ou DuckDNS) + HTTPS via Caddy.
+
+4) Le QR code
+   python make_qr.py https://ton-adresse.fr
+   Puis scanne-le depuis un téléphone en 4G (pas en Wi-Fi maison) pour vérifier que ça marche de l'extérieur.
+
+Astuce : ajoute #ouvert à la fin de l'adresse pour aller directement à la page révélée (pratique pour tester).
