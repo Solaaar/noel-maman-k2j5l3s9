@@ -3,59 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a0f16">
+<meta name="theme-color" content="#0b2e24">
 <meta name="robots" content="noindex, nofollow">
 <title>Joyeux Noël Maman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <!-- Écran 1 : le paquet -->
 <section class="gift" id="gift">
-  <h1>Joyeux Noël Maman</h1>
+  <h1 class="split">Joyeux Noël Maman</h1>
   <p class="sub">Un cadeau t'attend. Il était un peu trop gros pour le coffre…</p>
 
-  <button class="box" id="box" type="button" aria-label="Ouvrir le cadeau">
-    <span class="lid">
-      <span class="bow"><i class="l"></i><i class="r"></i><b></b></span>
+  <button class="stage" id="box" type="button" aria-label="Ouvrir le cadeau">
+    <span class="rays" aria-hidden="true"></span>
+    <span class="floor" aria-hidden="true"></span>
+    <span class="cube" aria-hidden="true">
+      <span class="f front"></span><span class="f back"></span>
+      <span class="f right"></span><span class="f left"></span>
+      <span class="lid">
+        <span class="f front"></span><span class="f back"></span>
+        <span class="f right"></span><span class="f left"></span>
+        <span class="f top"></span>
+        <svg class="bow" viewBox="0 0 140 92"><g stroke="#b9861d" stroke-width="3" stroke-linejoin="round">
+          <path d="M64 66 L44 90 L56 88 L68 70Z M76 66 L96 90 L84 88 L72 70Z" fill="#d39f2a"/>
+          <path d="M70 60 C44 14 4 10 8 44 C11 68 48 70 70 60Z M70 60 C96 14 136 10 132 44 C129 68 92 70 70 60Z" fill="#f2c14e"/>
+          <path d="M66 56 C48 30 26 28 24 44 C24 56 46 60 66 56Z M74 56 C92 30 114 28 116 44 C116 56 94 60 74 56Z" fill="#d39f2a" stroke="none" opacity=".55"/>
+          <circle cx="70" cy="60" r="12" fill="#f2c14e"/></g></svg>
+      </span>
     </span>
-    <span class="body"></span>
-    <span class="paper-l"></span>
-    <span class="paper-r"></span>
   </button>
-  <p class="hint" id="hint">Touche le paquet pour l'ouvrir</p>
+  <p class="hint">Touche le paquet pour l'ouvrir</p>
 </section>
 
 <!-- Écran 2 : la révélation -->
 <main class="reveal" id="reveal" hidden>
   <header class="head">
-    <span class="tag">Ton cadeau</span>
-    <h2>Un tapis de course, rien que pour toi</h2>
+    <h2 class="split">Un tapis de course, rien que pour toi</h2>
     <p class="lead">Pour marcher au chaud, à ton rythme, qu'il pleuve ou qu'il vente : un Domyos T900D.</p>
   </header>
 
-  <div class="duo single">
-    <figure class="photo" id="photoWrap">
-      <!-- Photos affichées depuis le site Decathlon (pas recopiées dans ce dépôt public), liste dans app.js -->
-      <div class="carousel">
-        <div class="track" id="track" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos du tapis de course"></div>
-        <button class="nav prev" id="prev" type="button" aria-label="Photo précédente">‹</button>
-        <button class="nav next" id="next" type="button" aria-label="Photo suivante">›</button>
-      </div>
-      <div class="dots" id="dots"></div>
-      <figcaption>Le vrai, qui t'attend à la maison : fais glisser pour voir les photos</figcaption>
-    </figure>
+  <figure class="photos" id="photoWrap">
+    <!-- Photos affichées depuis le site Decathlon (pas recopiées dans ce dépôt public), liste dans app.js -->
+    <div class="carousel">
+      <div class="bars" id="dots"></div>
+      <div class="track" id="track" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Photos du tapis de course"></div>
+      <button class="nav prev" id="prev" type="button" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav next" id="next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <figcaption>Le vrai, qui t'attend à la maison. Fais glisser pour voir les autres photos.</figcaption>
+  </figure>
+
+  <!-- Le tapis qui défile : les points forts, en boucle -->
+  <div class="belt" aria-hidden="true">
+    <div class="belt-run"><!-- deux moitiés identiques : la boucle recommence sans à-coup -->
+      <span>1 à 18 km/h</span><span>inclinaison jusqu'à 10 %</span><span>32 programmes</span><span>support tablette et port USB</span>
+      <span>1 à 18 km/h</span><span>inclinaison jusqu'à 10 %</span><span>32 programmes</span><span>support tablette et port USB</span>
+      <span>1 à 18 km/h</span><span>inclinaison jusqu'à 10 %</span><span>32 programmes</span><span>support tablette et port USB</span>
+      <span>1 à 18 km/h</span><span>inclinaison jusqu'à 10 %</span><span>32 programmes</span><span>support tablette et port USB</span>
+    </div>
   </div>
 
   <ul class="feats">
-    <li><span class="ic">🚶</span><div><b>Marche ou marche rapide</b><span>de 1 à 18 km/h, réglable au dixième</span></div></li>
-    <li><span class="ic">⛰️</span><div><b>Inclinaison jusqu'à 10 %</b><span>pour monter en douceur sans aller plus vite</span></div></li>
-    <li><span class="ic">▶️</span><div><b>32 programmes prêts</b><span>un bouton suffit, sans abonnement</span></div></li>
-    <li><span class="ic">📺</span><div><b>Support tablette et port USB</b><span>pour regarder tes séries en marchant</span></div></li>
+    <li><b>Marche ou marche rapide</b><span>De 1 à 18 km/h, réglable au dixième.</span></li>
+    <li><b>Inclinaison jusqu'à 10 %</b><span>Pour monter en douceur sans aller plus vite.</span></li>
+    <li><b>32 programmes prêts</b><span>Un bouton suffit, sans abonnement.</span></li>
+    <li><b>Support tablette et port USB</b><span>Pour regarder tes séries en marchant.</span></li>
   </ul>
 
   <p class="home"><b>Il t'attend à la maison.</b> On l'installe ensemble au retour, et tu pourras faire ta première séance tout de suite.</p>
